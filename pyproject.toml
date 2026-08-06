@@ -1,0 +1,20 @@
+[project]
+name = "unified-inventory-rules"
+version = "1.0.0"
+description = "Canonical inventory business rules shared by meridian-oss and vantage-net"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["unified_inventory_rules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
