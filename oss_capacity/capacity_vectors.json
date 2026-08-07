@@ -1,0 +1,26 @@
+{
+  "description": "Golden vectors for the canonical capacity rule. Both the C++ and Python implementations load this file and must reproduce every expected value.",
+  "rule": {
+    "available_mbps": "max(total - allocated - buffer, 0)",
+    "utilization_pct": "(allocated + buffer) * 100 / total, 0 when total <= 0"
+  },
+  "vectors": [
+    {"name": "no buffer, half used", "total": 1000, "allocated": 500, "buffer": 0, "available_mbps": 500, "utilization_pct": 50.0, "utilization_pct_int": 50},
+    {"name": "buffer withheld", "total": 1000, "allocated": 600, "buffer": 150, "available_mbps": 250, "utilization_pct": 75.0, "utilization_pct_int": 75},
+    {"name": "buffer drives it negative, clamped", "total": 100, "allocated": 90, "buffer": 50, "available_mbps": 0, "utilization_pct": 140.0, "utilization_pct_int": 140},
+    {"name": "allocated alone exceeds total", "total": 500, "allocated": 700, "buffer": 0, "available_mbps": 0, "utilization_pct": 140.0, "utilization_pct_int": 140},
+    {"name": "zero total", "total": 0, "allocated": 100, "buffer": 25, "available_mbps": 0, "utilization_pct": 0.0, "utilization_pct_int": 0},
+    {"name": "negative total", "total": -10, "allocated": 0, "buffer": 0, "available_mbps": 0, "utilization_pct": 0.0, "utilization_pct_int": 0},
+    {"name": "empty link", "total": 1000, "allocated": 0, "buffer": 0, "available_mbps": 1000, "utilization_pct": 0.0, "utilization_pct_int": 0},
+    {"name": "fully allocated", "total": 2000, "allocated": 2000, "buffer": 0, "available_mbps": 0, "utilization_pct": 100.0, "utilization_pct_int": 100},
+    {"name": "buffer only", "total": 1000, "allocated": 0, "buffer": 250, "available_mbps": 750, "utilization_pct": 25.0, "utilization_pct_int": 25},
+    {"name": "rounding: repeating decimal", "total": 3000, "allocated": 1000, "buffer": 0, "available_mbps": 2000, "utilization_pct": 33.33, "utilization_pct_int": 33},
+    {"name": "rounding: two decimals kept", "total": 1600, "allocated": 700, "buffer": 0, "available_mbps": 900, "utilization_pct": 43.75, "utilization_pct_int": 43},
+    {"name": "rounding: truncation differs from rounding", "total": 700, "allocated": 500, "buffer": 0, "available_mbps": 200, "utilization_pct": 71.43, "utilization_pct_int": 71},
+    {"name": "meridian RIV-01 with 150 buffer", "total": 1000, "allocated": 600, "buffer": 150, "available_mbps": 250, "utilization_pct": 75.0, "utilization_pct_int": 75},
+    {"name": "meridian GRH-02 buffer 0", "total": 2000, "allocated": 1250, "buffer": 0, "available_mbps": 750, "utilization_pct": 62.5, "utilization_pct_int": 62},
+    {"name": "vantage GRH-02 buffer 200", "total": 2000, "allocated": 1250, "buffer": 200, "available_mbps": 550, "utilization_pct": 72.5, "utilization_pct_int": 72},
+    {"name": "large link", "total": 10000, "allocated": 6400, "buffer": 0, "available_mbps": 3600, "utilization_pct": 64.0, "utilization_pct_int": 64},
+    {"name": "large link with buffer", "total": 10000, "allocated": 7800, "buffer": 500, "available_mbps": 1700, "utilization_pct": 83.0, "utilization_pct_int": 83}
+  ]
+}

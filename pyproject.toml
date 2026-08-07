@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oss-capacity"
+version = "1.0.0"
+description = "Canonical maintenance-buffer-aware capacity math shared by meridian-oss and vantage-net"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["oss_capacity"]
+
+[tool.setuptools.package-data]
+oss_capacity = ["capacity_vectors.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

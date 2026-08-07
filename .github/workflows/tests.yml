@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  golden-vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - name: C++ golden vectors
+        run: make && ./bin/test_vectors oss_capacity/capacity_vectors.json
+      - name: Python golden vectors
+        run: pytest -q
