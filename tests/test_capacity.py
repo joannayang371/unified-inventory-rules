@@ -22,5 +22,11 @@ def test_utilization_zero_total():
     assert utilization_pct(0, 0, 0) == 0.0
 
 
+def test_utilization_rounds_half_away_from_zero():
+    # 101/800 = 12.625; must round to 12.63 (half away from zero), matching
+    # the C++ implementation rather than Python's half-to-even round().
+    assert utilization_pct(800, 101) == 12.63
+
+
 def test_rule_string():
     assert AVAILABILITY_RULE == "available = total_capacity - allocated - maintenance_buffer"

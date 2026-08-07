@@ -16,6 +16,8 @@ int main() {
   // Utilization includes the buffer.
   assert(std::fabs(utilization_pct(1000, 600, 150) - 75.0) < 1e-9);
   assert(std::fabs(utilization_pct(0, 0, 0)) < 1e-9);
+  // 101/800 = 12.625 rounds half away from zero to 12.63, matching Python.
+  assert(std::fabs(utilization_pct(800, 101) - 12.63) < 1e-9);
 
   printf("all C++ capacity tests passed\n");
   return 0;
